@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 title: Evidence labels
 ---
 

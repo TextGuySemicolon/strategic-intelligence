@@ -38,6 +38,7 @@ REQUIRED = [
     "schemas/decision-record.schema.json",
     "schemas/investigation-state.schema.json",
     "schemas/evidence-item.schema.json",
+    "schemas/coverage-check.schema.json",
     "schemas/challenge.schema.json",
     "schemas/improvement-proposal.schema.json",
     "skills/strategic-intelligence/SKILL.md",
@@ -63,6 +64,7 @@ REQUIRED = [
     "scripts/ci.sh",
     "scripts/scan_sensitive.py",
     "scripts/validate_examples.py",
+    "scripts/validate_records.py",
     "scripts/check_tree.py",
 ]
 
@@ -107,8 +109,18 @@ def check_skill() -> list[str]:
                 if not isinstance(key, str) or not isinstance(value, str):
                     errors.append("skill metadata keys and values must be strings")
                     break
-    if "0.1.0" not in (ROOT / "core" / "METHOD.md").read_text(encoding="utf-8"):
-        errors.append("core/METHOD.md does not declare version 0.1.0")
+    method_meta = front_matter(ROOT / "core" / "METHOD.md")
+    method_version = method_meta.get("version")
+    if not isinstance(method_version, str) or not method_version:
+        errors.append("core/METHOD.md front matter is missing version")
+    skill_version = None
+    if isinstance(metadata, dict):
+        skill_version = metadata.get("method-version")
+    if method_version and skill_version != method_version:
+        errors.append(
+            f"skill metadata method-version {skill_version!r} does not match "
+            f"core/METHOD.md version {method_version!r}"
+        )
     return errors
 
 

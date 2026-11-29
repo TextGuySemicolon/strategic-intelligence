@@ -2,7 +2,7 @@
 id: decision-replace-me
 date: "2026-04-12"
 status: proposed
-method_version: "0.1.0"
+method_version: "0.1.1"
 question: "Replace with the verbatim question."
 options:
   - id: option-a
@@ -22,4 +22,4 @@ experiment: null
 note: "Template. Replace every placeholder before use."
 ---
 
-Write the human's decision in the body once they have made it. Until then, leave `status: proposed` and do not describe the recommendation as the decision.
+Write the human's decision in the body once they have made it. Until then, leave `status: proposed` and do not describe the recommendation as the decision. Do not set `decided` without the human's words.

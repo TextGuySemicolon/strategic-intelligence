@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 title: Investigation state
 ---
 
@@ -15,7 +15,7 @@ Only the orchestrator named in `orchestrator` edits `state.md`. Other roles add 
 | --- | --- |
 | `id` | Investigation id, same as the folder name. |
 | `method_version` | Method version that started the investigation. |
-| `activation` | `routine`, `light`, `full`, or `explicit_ask`. |
+| `activation` | Loop tier: `routine`, `light`, or `full`. `explicit_ask` remains legal for older records. |
 | `status` | Where the loop is. |
 | `question_file` | Usually `question.md`. |
 | `round` | Count of evidence rounds started. `0` before the first request. |
@@ -26,6 +26,7 @@ Only the orchestrator named in `orchestrator` edits `state.md`. Other roles add 
 | `resume_from` | Path to the transcript or folder to replay. A vendor session id is not stored here. |
 | `prior_decision_id` | Set when this investigation is a re-consult. |
 | `blockers` | Short strings. The detail is a file under `blockers/`. |
+| `explicit_ask` | Optional boolean. `true` when the human asked for a deliberation, a second look, or this method by name. Store the loop you actually run in `activation`. |
 
 ## Status values
 

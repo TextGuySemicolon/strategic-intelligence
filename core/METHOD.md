@@ -1,13 +1,13 @@
 ---
 title: Strategic Intelligence method
-version: 0.1.0
+version: "0.1.1"
 status: current
 date: 2026-11-29
 ---
 
 # Strategic Intelligence method
 
-**Version 0.1.0.** This file is the method. Role notes, the activation rubric, label rules, prompts, and the orchestration protocol carry it out. If one of those disagrees with this file, this file wins.
+**Version 0.1.1.** This file is the method. Role notes, the activation rubric, label rules, prompts, and the orchestration protocol carry it out. If one of those disagrees with this file, this file wins.
 
 The method runs a strategic business decision as a deliberation with four slots. Any agent or human can fill the strategist, evidence provider, or challenger slot. The approver is a human. A product adapter may name today's default filler for a slot. The core does not.
 
@@ -15,7 +15,7 @@ An agent's delivery of a recommendation is not approval. The method does not aut
 
 ## Question
 
-The human's decision question is stored verbatim in `question.md` and is not edited. The strategist receives that text verbatim. The recommendation repeats it verbatim. A later clarification is a new file. The original question stays.
+The human's decision question is stored verbatim in `question.md` and is not edited. The strategist receives that text verbatim. The recommendation restates it faithfully: same decision, same options, no change to what is being asked. Slight normalization of wording is allowed. A later clarification is a new file. The original question stays.
 
 ## Roles
 
@@ -39,7 +39,7 @@ Every question is classified before work starts.
 | Routine | No deliberation. The human may write a one-line decision note. |
 | Light | One evidence round, a coverage check, one recommendation. A challenge is allowed. |
 | Full | More than one evidence round, a coverage check, a recommendation, and a challenge pass. |
-| Explicit ask | The human asked for a deliberation. Run at least light. If the rubric says full, run full. |
+| Explicit ask | The human asked for a deliberation. Run at least light. If the rubric says full, run full. Store the loop tier (`light` or `full`) in `activation` and set `explicit_ask: true` on `state.md`. The stored value `activation: explicit_ask` remains valid on older records and still means at least light. |
 
 Rubric: [activation-rubric.md](activation-rubric.md).
 
@@ -88,7 +88,7 @@ Normative steps are in [../orchestration/PROTOCOL.md](../orchestration/PROTOCOL.
 3. The strategist requests evidence, including contradictory evidence when it would change the recommendation.
 4. The evidence provider files labelled items.
 5. Coverage is checked. Further rounds are allowed in a full investigation, up to the round cap in the protocol.
-6. The strategist writes `recommendation.md`. Relays copy it verbatim.
+6. The strategist writes `recommendation.md`, restating the question faithfully. Relays copy that file verbatim.
 7. The challenger may write a challenge. The strategist may write a revision as a new file. The original recommendation is not overwritten.
 8. The human approves, rejects, parks, narrows the choice into an experiment, or asks for another round.
 9. The decision record stores review criteria.
@@ -119,4 +119,4 @@ The approver decides the business question and records the decision. Material ch
 
 ## Versioning
 
-This version is `0.1.0`. Tags, rollback, and what counts as material are defined in `GOVERNANCE.md`.
+This version is `0.1.1`. Tags, rollback, and what counts as material are defined in `GOVERNANCE.md`.

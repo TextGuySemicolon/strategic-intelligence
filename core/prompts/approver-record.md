@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 role: approver
 ---
 
@@ -32,5 +32,5 @@ Write a decision record with:
 - reversibility, and the experiment bound and stop condition if the human chose an experiment.
 - unresolved_disagreements, copied from the challenge file, not smoothed out.
 
-If the human has not decided, status is not_decided or parked and the decision text says that. Do not convert a recommendation into a decision.
+If the human has not decided, status is `proposed` (packet waiting), `not_decided`, or `parked`, and the decision text says that. Do not set `decided`. Do not convert a recommendation into a decision.
 ```

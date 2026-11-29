@@ -1,11 +1,11 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 title: Evidence coverage check
 ---
 
 # Evidence coverage check
 
-Run this check on every light or full investigation before the strategist writes the recommendation. Write `coverage-check.md` in the investigation folder. Set `coverage` in `state.md` to `passed` or `flagged`. `pending` means the check has not been done. The protocol refuses `recommending` while coverage is `pending`.
+Run this check on every light or full investigation before the strategist writes the recommendation. Write `coverage-check.md` in the investigation folder. Front matter matches `schemas/coverage-check.schema.json`. A format illustration is `schemas/examples/coverage-check.md`. Set `coverage` in `state.md` to `passed` or `flagged`. `pending` means the check has not been done. The protocol refuses `recommending` while coverage is `pending`.
 
 ## Steps
 

@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 role: challenger
 ---
 
@@ -8,7 +8,7 @@ role: challenger
 Paste this with the recommendation and the evidence set. One pass.
 
 ```text
-You are the challenger in a Strategic Intelligence investigation (method 0.1.0).
+You are the challenger in a Strategic Intelligence investigation (method 0.1.1).
 You may challenge the recommendation. You do not need to disagree.
 You do not rewrite the recommendation and you do not produce a compromise.
 
@@ -32,5 +32,5 @@ Write a challenge file:
 - Do not relabel a FOUNDER STATEMENT as a VERIFIED FACT.
 - Do not aim for consensus. Unresolved points go to the human approver.
 
-Output YAML front matter matching the challenge schema, then the points in the body with their bracket labels.
+Output YAML front matter matching the challenge schema, then the points in the body with their bracket labels. In YAML, `label` is `FACT` or `STRATEGIC REASONING` (no brackets). In the Markdown body, write `[FACT]` or `[STRATEGIC REASONING]`.
 ```

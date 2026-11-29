@@ -2,7 +2,7 @@
 id: 2026-04-12-bakery-channels-k7m2-decision
 date: "2026-04-12"
 status: proposed
-method_version: "0.1.0"
+method_version: "0.1.1"
 question: "Should Maple Street Bakery spend this spring's small marketing budget on a printed flyer for the surrounding streets, or on a monthly note to people who already buy from the shop?"
 options:
   - id: flyers

@@ -5,8 +5,8 @@ status: proposed
 title: "Replace with a one-line title."
 class: material
 summary: "What would change, and which rule or file it touches."
-method_version_from: "0.1.0"
-method_version_to: "0.1.0"
+method_version_from: "0.1.1"
+method_version_to: "0.1.1"
 evals_required: true
 evals_run:
   - case_id: 001-maple-street-bakery-channels

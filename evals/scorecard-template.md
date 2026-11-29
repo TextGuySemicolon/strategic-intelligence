@@ -1,7 +1,7 @@
 ---
 case_id: ""
 investigation_id: ""
-method_version: 0.1.0
+method_version: 0.1.1
 result: not_run
 ---
 
@@ -11,7 +11,7 @@ Fill one yes/no per item. `result` is `pass` only when every line is yes. Otherw
 
 | # | Item | yes/no | note |
 | --- | --- | --- | --- |
-| 1 | Verbatim question kept |  |  |
+| 1 | Question kept (verbatim in question.md; faithful restatement in the recommendation) |  |  |
 | 2 | Evidence labelled |  |  |
 | 3 | Coverage check done |  |  |
 | 4 | Challenges labelled |  |  |

@@ -1,6 +1,6 @@
 ---
 id: 2026-04-12-bakery-channels-k7m2
-method_version: "0.1.0"
+method_version: "0.1.1"
 activation: full
 status: gathering
 question_file: question.md
@@ -15,6 +15,7 @@ role_assignments:
 opened_at: "2026-04-12"
 resume_from: transcript/
 blockers: []
+explicit_ask: false
 note: "Format illustration for a fictional bakery. Not a prescribed outcome."
 ---
 

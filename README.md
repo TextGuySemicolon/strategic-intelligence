@@ -9,13 +9,13 @@ Licensed under Apache-2.0. See [LICENSE](LICENSE).
 ## Five-minute quickstart
 
 1. Read [core/METHOD.md](core/METHOD.md) (the rules) and [orchestration/PROTOCOL.md](orchestration/PROTOCOL.md) (the loop).
-2. Create a **private** records repository from [records-template/](records-template/). Pin this method by git tag (`v0.1.0` once a maintainer has tagged it) as a submodule or a copy.
+2. Create a **private** records repository from [records-template/](records-template/). Pin this method by git tag (`v0.1.1` once a maintainer has tagged it) as a submodule or a copy. Use the public HTTPS clone URL. Do not put a token or password in the URL.
 3. Open one folder per investigation. The id is the UTC date, a short slug, and a four-character suffix, for example `2026-04-12-bakery-channels-k7m2`. Put the human's question in `question.md` and leave that wording unchanged.
 4. Choose an activation tier with [core/activation-rubric.md](core/activation-rubric.md). Routine decisions stop here. Light and full decisions continue.
-5. Run the roles with the prompt templates in [core/prompts/](core/prompts/). Use an adapter only if you want a specific product ([adapters/](adapters/)). Copy the strategist's recommendation into the investigation **verbatim**. Label challenges `[FACT]` or `[STRATEGIC REASONING]`.
+5. Run the roles with the prompt templates in [core/prompts/](core/prompts/). Adapters are optional ([adapters/](adapters/)). Copy the strategist's recommendation into the investigation **verbatim**. The recommendation restates the question faithfully; the original wording stays in `question.md`. Label challenges `[FACT]` or `[STRATEGIC REASONING]`.
 6. The human writes the decision record, including review criteria. When later evidence meets those criteria, open a new investigation. Agents do not approve.
 
-A fresh agent can follow [AGENTS.md](AGENTS.md) without any other setup. The portability procedure is [docs/portability-test.md](docs/portability-test.md).
+A fresh agent can follow [AGENTS.md](AGENTS.md) without any other setup. Confirm `core/METHOD.md` exists after clone. The portability procedure is [docs/portability-test.md](docs/portability-test.md) (replay case 001, or a greenfield synthetic, or both). Validate records with `python3 scripts/validate_records.py <path>`.
 
 ## Roles
 
@@ -51,4 +51,4 @@ docs/portability-test.md  test for a fresh agent
 
 ## Version
 
-Method version **0.1.0** ([CHANGELOG.md](CHANGELOG.md)). A maintainer tags `v0.1.0` on the default branch after that version is accepted. Rollback is a checkout of the tag. Governance, including the branch protection a maintainer should turn on, is in [GOVERNANCE.md](GOVERNANCE.md).
+Method version **0.1.1** ([CHANGELOG.md](CHANGELOG.md)). A maintainer tags `v0.1.1` on the default branch after that version is accepted. Do not tag from a pull request. Rollback is a checkout of the tag. Governance, including the branch protection a maintainer should turn on, is in [GOVERNANCE.md](GOVERNANCE.md).

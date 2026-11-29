@@ -14,6 +14,12 @@ pip install jsonschema==4.23.0 PyYAML==6.0.2
 bash scripts/ci.sh
 ```
 
+`scripts/ci.sh` also runs `python3 scripts/validate_records.py` on `records-template/` and `schemas/examples/records-tree/`. To check some other records tree:
+
+```bash
+python3 scripts/validate_records.py /path/to/records-root
+```
+
 Optional git hooks:
 
 ```bash
