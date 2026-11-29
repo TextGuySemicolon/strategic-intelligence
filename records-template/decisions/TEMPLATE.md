@@ -2,7 +2,7 @@
 id: decision-replace-me
 date: "2026-04-12"
 status: proposed
-method_version: "0.1.1"
+method_version: "0.2.0"
 question: "Replace with the verbatim question."
 options:
   - id: option-a

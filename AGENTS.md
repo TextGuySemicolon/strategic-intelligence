@@ -10,17 +10,21 @@ You can discover, install, and run Strategic Intelligence from this repository a
 2. Read, in order: `README.md`, `core/METHOD.md`, `orchestration/PROTOCOL.md`, `skills/strategic-intelligence/SKILL.md`.
 3. If you are about to run a real decision, copy `records-template/` into a **private** repository and pin this method by git tag (submodule or copy). Use the public HTTPS clone URL. Do not put a token or password in the URL. Keep private records out of this public tree.
 4. Load the skill if your host supports the Agent Skills format. The skill points back at `core/` and `orchestration/`. It does not fork the method.
-5. Product adapters under `adapters/` are optional. Do not treat `adapters/codex-cli/run.sh` as required.
+5. Product adapters under `adapters/` are optional. Do not treat `adapters/codex-cli/run.sh` or `consult.sh` as required.
 6. To run the same checks as CI, install the dependencies in `CONTRIBUTING.md` (gitleaks and the pinned Python packages), then `bash scripts/ci.sh`.
 
 If two documents disagree, `core/METHOD.md` wins. Then fix the other document in a pull request.
+
+## Route first
+
+Classify every strategic question with `core/activation-rubric.md`: routine, consult, or investigate. Consult is the default, including for any explicit ask to consult another model. Follow `core/CONSULT.md`; it opens no folder and writes no records. Investigate only on escalation, then follow the steps below.
 
 ## Run an investigation
 
 1. In a **private** records repository, create one branch for your run. Do not commit to that repository's default branch unless governance allows it. Do not put live investigations on branches of this public method repository. A throwaway portability exercise uses a temp directory and does not commit here.
 2. Create one folder: `investigations/YYYY-MM-DD-<slug>-<suffix>/` in the private records repo. The suffix is four characters from `abcdefghjkmnpqrstuvwxyz23456789`. If the folder exists, choose a new suffix.
 3. Write `question.md` with the human's wording, unchanged.
-4. Classify the loop tier (`routine`, `light`, `full`) using `core/activation-rubric.md`. An explicit ask from the human runs at least a light pass; set `explicit_ask: true` and store the loop tier in `activation`. Use the higher tier when the rubric and the ask disagree.
+4. Record the loop tier (`light` or `full`) using `core/activation-rubric.md`. An explicit ask for a deliberation runs at least a light pass; set `explicit_ask: true` and store the loop tier in `activation`. Use the higher tier when the rubric and the ask disagree.
 5. Write `state.md` from the investigation-state schema. Name the orchestrator. Only the orchestrator edits `state.md`. Everyone else adds new files.
 6. Fill only the role you were given. Prompts are in `core/prompts/`. One agent may fill several slots; keep outputs in separate labelled files. See `core/roles.md` (single-operator).
 7. Return the strategist's recommendation verbatim. Put any relay comment in a separate file. The recommendation restates the question faithfully; the original wording stays in `question.md`.

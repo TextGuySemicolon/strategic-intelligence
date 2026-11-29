@@ -14,13 +14,13 @@ Submodule (after the maintainer has tagged the version you reviewed):
 
 ```bash
 git submodule add https://github.com/OWNER/strategic-intelligence.git vendor/strategic-intelligence
-git -C vendor/strategic-intelligence checkout v0.1.1
+git -C vendor/strategic-intelligence checkout v0.2.0
 ```
 
 Copy:
 
 ```bash
-git clone --branch v0.1.1 --depth 1 https://github.com/OWNER/strategic-intelligence.git vendor/strategic-intelligence
+git clone --branch v0.2.0 --depth 1 https://github.com/OWNER/strategic-intelligence.git vendor/strategic-intelligence
 ```
 
 Replace `OWNER` with the public GitHub owner of the method repository. Until a maintainer has tagged the version you reviewed, pin that commit id in this records `README` and check out the commit instead of the tag.

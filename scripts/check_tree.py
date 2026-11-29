@@ -27,6 +27,8 @@ REQUIRED = [
     "core/METHOD.md",
     "core/roles.md",
     "core/activation-rubric.md",
+    "core/CONSULT.md",
+    "core/prompts/consult.md",
     "core/evidence-labels.md",
     "core/coverage-check.md",
     "core/prompts/strategist.md",
@@ -48,6 +50,7 @@ REQUIRED = [
     "orchestration/CONCURRENCY.md",
     "orchestration/LAYOUT.md",
     "adapters/codex-cli/run.sh",
+    "adapters/codex-cli/consult.sh",
     "adapters/codex-cli/README.md",
     "adapters/codex-cli/VERSION.md",
     "adapters/codex-cli/runs/sandbox-empty/.gitkeep",
@@ -61,6 +64,7 @@ REQUIRED = [
     "evals/scorecard-template.md",
     "improvements/README.md",
     "improvements/proposal-template.md",
+    "improvements/consult-lessons.md",
     "scripts/ci.sh",
     "scripts/scan_sensitive.py",
     "scripts/validate_examples.py",
@@ -126,9 +130,10 @@ def check_skill() -> list[str]:
 
 def main() -> int:
     errors = [f"missing {rel}" for rel in REQUIRED if not (ROOT / rel).is_file()]
-    runner = ROOT / "adapters" / "codex-cli" / "run.sh"
-    if runner.is_file() and not (runner.stat().st_mode & 0o111):
-        errors.append("adapters/codex-cli/run.sh is not executable")
+    for script in ("run.sh", "consult.sh"):
+        runner = ROOT / "adapters" / "codex-cli" / script
+        if runner.is_file() and not (runner.stat().st_mode & 0o111):
+            errors.append(f"adapters/codex-cli/{script} is not executable")
     errors.extend(check_skill())
     if errors:
         for error in errors:

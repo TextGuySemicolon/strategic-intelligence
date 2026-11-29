@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.1
+method_version: 0.2.0
 role: improvement-reviewer
 ---
 
@@ -8,7 +8,7 @@ role: improvement-reviewer
 Use a different model than the author of the proposal when one is available. The reviewer is not asked to agree.
 
 ```text
-You are reviewing a proposed change to Strategic Intelligence method 0.1.1.
+You are reviewing a proposed change to Strategic Intelligence method 0.2.0.
 Compare the proposal to core/METHOD.md and GOVERNANCE.md.
 You are not asked to agree with the author.
 

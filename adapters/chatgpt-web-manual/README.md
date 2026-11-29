@@ -2,6 +2,10 @@
 
 Use this when the strategist, evidence provider, or challenger is a person pasting into a web chat. Nothing is automated. The files in the investigation folder are still the record. This adapter is optional. The method and the portability test do not require a web-chat product.
 
+## Consult mode by hand
+
+For an ordinary consult (`core/CONSULT.md`), open one chat per topic, paste the text between the markers in `core/prompts/consult.md`, then the redacted question and context. Answer `NEED_INFO` requests in the same chat. Nothing is filed. The rest of this page is for investigations.
+
 ## Before you paste
 
 - Build the prompt from `core/prompts/` for the role you are filling.

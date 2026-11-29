@@ -2,6 +2,18 @@
 
 This project follows semantic versioning. The version in `core/METHOD.md` is the method version. Git tags use the same number with a leading `v`. The maintainer creates the tag on the default branch after merge.
 
+## 0.2.0 — 2026-11-29
+
+Consult mode becomes the default route. Investigations become an escalation. Existing records stay valid.
+
+- `core/CONSULT.md`: lightweight consult protocol. Send the question and context, let the consultant reason, answer `NEED_INFO` requests in the same conversation, challenge only for a meaningful reason, return the recommendation, continue on follow-ups. No investigation records.
+- `core/prompts/consult.md`: the consultant prompt, with `NEED_INFO` and `ESCALATE` conventions.
+- `core/activation-rubric.md`: routes are routine, consult (default for strategic questions and any explicit ask to consult another model), and investigate (light or full) on escalation.
+- `core/METHOD.md`: consult row in the activation table; redaction now covers anything sent to an outside model, including client and partner names and specific amounts.
+- `adapters/codex-cli/consult.sh`: `start`, `continue`, `status` on top of `run.sh`. Resumes the Codex session by id; replays a local transcript if resume fails. Local state stays outside the repository. Redaction preflight for emails, phone numbers, and an optional local denylist.
+- `improvements/consult-lessons.md`: running notes for improving consult mode.
+- Agent Skill, README, AGENTS.md, protocol, and manual adapter point to the new route.
+
 ## 0.1.1 — 2026-11-29
 
 Compatible additions and a methodology clarification from a portability run.

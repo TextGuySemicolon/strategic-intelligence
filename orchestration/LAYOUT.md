@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.1
+method_version: 0.2.0
 title: Investigation layout
 ---
 
