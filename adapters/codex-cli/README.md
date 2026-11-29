@@ -62,6 +62,33 @@ printf '%s\n' 'Reply with the single word ready.' > /tmp/si-prompt.txt
 
 Build the prompt from `core/prompts/` plus the investigation files. The runner does not know the method. You still copy the final message into the investigation verbatim.
 
+## Consult mode: `consult.sh`
+
+`consult.sh` runs consult mode (`core/CONSULT.md`) on top of `run.sh`. Same sandbox, same flags, same credential handling.
+
+```bash
+consult.sh start    <topic> <message-file>   # new conversation
+consult.sh continue <topic> <message-file>   # info reply, challenge, or follow-up
+consult.sh status   <topic>
+```
+
+- The reply goes to stdout. A status line goes to stderr: `reply=answer|need_info|escalate` and `session=new|resumed|replayed`.
+- `start` prepends the prompt from `core/prompts/consult.md`. `continue` sends your message as is.
+- **Continuity.** `start` saves the Codex session id. `continue` resumes that session with `codex exec resume <SESSION_ID>` (through `run.sh --resume`). If resume fails, it replays the local transcript into a new session and saves the new id. It never uses `--last`, which could pick up an unrelated session.
+- **Local state** lives outside the repository: `${SI_CONSULT_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/si-consult}/<topic>/` with `session-id.txt`, `transcript.md`, and `turns/`. The script refuses a state directory inside the repository. Delete a topic folder when you are done with it.
+- **Redaction preflight.** A message that looks like it holds an email address or phone number is refused (exit 3). Set `SI_DENYLIST_FILE` to a local file of terms (one per line) to refuse those too. Names and amounts are still the sender's job.
+- `TIMEOUT_SECS` and `CODEX_BIN` pass through to `run.sh`.
+
+Example:
+
+```bash
+export SI_CONSULT_HOME=/tmp/si-consult
+printf '%s\n' 'Question: should a small events studio raise prices or add a higher tier? Context: ...' > /tmp/q.md
+./consult.sh start pricing /tmp/q.md          # may reply NEED_INFO
+./consult.sh continue pricing /tmp/info.md    # same conversation
+./consult.sh continue pricing /tmp/followup.md
+```
+
 ## Sandbox directory
 
 `runs/sandbox-empty/` is tracked so the script's working directory exists. Leave it empty of configuration. Do not point `CODEX_HOME` at this repository. Do not put auth files, `.env` files, or investigation records there.

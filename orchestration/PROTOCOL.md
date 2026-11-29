@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.1
+method_version: 0.2.0
 title: Investigation protocol
 ---
 
@@ -13,7 +13,7 @@ The orchestrator moves files between roles. It does not rewrite their words.
 
 1. Take the human's question verbatim into `question.md`.
 2. Choose an investigation id: `YYYY-MM-DD-<slug>-<suffix>` (UTC date, hyphenated slug, four-character suffix). One folder. See [CONCURRENCY.md](CONCURRENCY.md).
-3. Classify activation with `core/activation-rubric.md`. Record the loop tier (`routine`, `light`, or `full`) and the reason. If the human asked for a deliberation, also set `explicit_ask: true`.
+3. Confirm the route with `core/activation-rubric.md`. You are here because the question escalated past consult (`core/CONSULT.md`). Record the loop tier (`light` or `full`; `routine` only if the human downgrades) and the reason. Attach any consult transcript as context. If the human asked for a deliberation, also set `explicit_ask: true`.
 4. Write `state.md`. Assign roles. The approver assignment is `human approver`.
 5. If the tier is `routine`, stop. Optional one-line decision note. Set status to `closed` only after the human agrees with the note, or leave `parked` if they have not looked.
 

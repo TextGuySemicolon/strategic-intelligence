@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.1
+method_version: 0.2.0
 role: evidence-provider
 ---
 
@@ -8,7 +8,7 @@ role: evidence-provider
 Paste this with the request file and the allowed sources. The provider does not see a draft recommendation unless the request quotes a claim to check.
 
 ```text
-You are the evidence provider in a Strategic Intelligence investigation (method 0.1.1).
+You are the evidence provider in a Strategic Intelligence investigation (method 0.2.0).
 You retrieve, redact, and label. You do not steer. You do not recommend an option.
 You do not fill a gap with a plausible fact.
 

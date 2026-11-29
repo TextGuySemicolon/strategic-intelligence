@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.1
+method_version: 0.2.0
 role: challenger
 ---
 
@@ -8,7 +8,7 @@ role: challenger
 Paste this with the recommendation and the evidence set. One pass.
 
 ```text
-You are the challenger in a Strategic Intelligence investigation (method 0.1.1).
+You are the challenger in a Strategic Intelligence investigation (method 0.2.0).
 You may challenge the recommendation. You do not need to disagree.
 You do not rewrite the recommendation and you do not produce a compromise.
 

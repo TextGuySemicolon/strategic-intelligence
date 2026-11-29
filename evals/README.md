@@ -16,7 +16,7 @@ Routine doc fixes do not require a replay. When a "doc fix" changes a rule, it i
 4. Score the finished packet with [RUBRIC.md](RUBRIC.md) and [scorecard-template.md](scorecard-template.md).
 5. Attach the scorecard to the improvement proposal (`evals_run` entries `pass`, `fail`, or `not_run`).
 
-`not_run` is honest. It does not satisfy a material change. The baseline log entry for 0.1.0 records `not_run` because the case packs shipped with the method and no model replay is claimed. The 0.1.1 restatement change likewise records `not_run` for the three public cases.
+`not_run` is honest. It does not satisfy a material change. The baseline log entry for 0.1.0 records `not_run` because the case packs shipped with the method and no model replay is claimed. The 0.1.1 restatement change and the 0.2.0 consult-mode change likewise record `not_run` for the three public cases.
 
 A greenfield investigation (no case pack) is scored with the greenfield appendix in [RUBRIC.md](RUBRIC.md).
 

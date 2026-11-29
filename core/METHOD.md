@@ -1,13 +1,13 @@
 ---
 title: Strategic Intelligence method
-version: "0.1.1"
+version: "0.2.0"
 status: current
 date: 2026-11-29
 ---
 
 # Strategic Intelligence method
 
-**Version 0.1.1.** This file is the method. Role notes, the activation rubric, label rules, prompts, and the orchestration protocol carry it out. If one of those disagrees with this file, this file wins.
+**Version 0.2.0.** This file is the method. Role notes, the activation rubric, label rules, prompts, and the orchestration protocol carry it out. If one of those disagrees with this file, this file wins.
 
 The method runs a strategic business decision as a deliberation with four slots. Any agent or human can fill the strategist, evidence provider, or challenger slot. The approver is a human. A product adapter may name today's default filler for a slot. The core does not.
 
@@ -32,14 +32,17 @@ Consensus is not required. When the strategist and the challenger still disagree
 
 ## Activation
 
-Every question is classified before work starts.
+Every question is classified before work starts. Consult is the default for strategic questions. Investigation is an escalation.
 
-| Tier | What happens |
+| Route | What happens |
 | --- | --- |
-| Routine | No deliberation. The human may write a one-line decision note. |
-| Light | One evidence round, a coverage check, one recommendation. A challenge is allowed. |
-| Full | More than one evidence round, a coverage check, a recommendation, and a challenge pass. |
-| Explicit ask | The human asked for a deliberation. Run at least light. If the rubric says full, run full. Store the loop tier (`light` or `full`) in `activation` and set `explicit_ask: true` on `state.md`. The stored value `activation: explicit_ask` remains valid on older records and still means at least light. |
+| Routine | No consultant, no deliberation. The human may write a one-line decision note. |
+| Consult | A second model reasons on the question and context, may ask for information, and returns a recommendation. Lightweight and unrecorded. Default for strategic questions and for any explicit ask to consult another model. Protocol: [CONSULT.md](CONSULT.md). |
+| Light | Investigation: one evidence round, a coverage check, one recommendation. A challenge is allowed. |
+| Full | Investigation: more than one evidence round, a coverage check, a recommendation, and a challenge pass. |
+| Explicit ask | The human asked for a deliberation or this method. Run at least light. If the rubric says full, run full. Store the loop tier (`light` or `full`) in `activation` and set `explicit_ask: true` on `state.md`. The stored value `activation: explicit_ask` remains valid on older records and still means at least light. An ask only to consult another model runs consult. |
+
+The rest of this file governs investigations (light and full). Consult mode follows [CONSULT.md](CONSULT.md) and does not create records. "Redaction and secrets" and "Authority" apply to consult mode too.
 
 Rubric: [activation-rubric.md](activation-rubric.md).
 
@@ -105,6 +108,8 @@ Records that enter a repository are already redacted: no credentials, no session
 
 The evidence provider redacts before writing the item. It does not leave a secret in a "temporary" tracked file.
 
+Anything sent to an outside model is redacted first, in consult mode too: client, partner, and person names, phone numbers, email addresses, and specific quote or deal amounts become placeholders. See [CONSULT.md](CONSULT.md).
+
 Changing this section is a material governance change.
 
 ## Records and evals
@@ -119,4 +124,4 @@ The approver decides the business question and records the decision. Material ch
 
 ## Versioning
 
-This version is `0.1.1`. Tags, rollback, and what counts as material are defined in `GOVERNANCE.md`.
+This version is `0.2.0`. Tags, rollback, and what counts as material are defined in `GOVERNANCE.md`.
