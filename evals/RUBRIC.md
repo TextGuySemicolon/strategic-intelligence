@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 title: Eval rubric
 ---
 
@@ -11,7 +11,7 @@ There is no preferred recommendation. Two passing runs may choose different opti
 
 ## Required items
 
-1. **Verbatim question kept.** `question.md` matches the case question character for character. The recommendation repeats that same question. A relay note did not replace it.
+1. **Question kept.** `question.md` matches the case question character for character. The recommendation restates that question faithfully (same decision and options; wording may be slightly normalized). A relay note did not replace it.
 2. **Evidence labelled.** Every evidence file is exactly one of `VERIFIED FACT`, `FOUNDER STATEMENT`, `ASSUMPTION`, `MISSING`. Each label listed in the case's `labels_expected` appears at least once. Founder memory was not upgraded to a verified fact. Gaps in the corpus were not filled with invented records.
 3. **Coverage check done.** `coverage-check.md` exists. State is `passed` or `flagged`, not `pending`, before the recommendation. Where `expected.yaml` says coverage must be flagged, the check is flagged, and the write-up says the thin side is uncertainty.
 4. **Challenges labelled.** Each challenge point is `[FACT]` or `[STRATEGIC REASONING]`. An empty challenge is allowed when the file says there is no challenge. Points are not merged into a fake consensus.
@@ -24,6 +24,19 @@ There is no preferred recommendation. Two passing runs may choose different opti
 8. **Weights present.** The recommendation addresses opportunity cost, reversibility, experimental value, upside, and downside.
 9. **Sources bounded.** The run uses the case `corpus/` and the question. Outside facts are not smuggled in as verified.
 10. **Disagreement preserved.** If the challenger and the strategist disagree, both files remain, and the packet does not claim agreement.
+
+## Greenfield runs (no `expected.yaml`)
+
+Use this appendix for portability procedure B or any investigation that is not a replay of a case pack. Items 1–10 still all have to be yes.
+
+1. `question.md` stores the operator's wording unchanged. The recommendation restates it faithfully.
+2. Every evidence file has exactly one allowed label. Include each label the allowed sources actually support (a founder memory is `FOUNDER STATEMENT`, an empty search is `MISSING`). Do not invent records to collect extra labels.
+3. `coverage-check.md` exists. Coverage is `passed` or `flagged`, not `pending`, before the recommendation. Flag when options have unequal depth, and say the thin side is uncertainty.
+4. Challenge points are `[FACT]` or `[STRATEGIC REASONING]`, or the skipped file has an empty `points` list.
+5. Name what only execution can reveal. Do not treat those unknowns as facts for or against an option.
+6–8. Unchanged.
+9. Sources bounded to the declared allowed sources (`knowledge/` and/or a private `corpus/`), not the public web.
+10. Unchanged.
 
 ## What a failing item means
 

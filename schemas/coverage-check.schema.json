@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/strategic-intelligence/schemas/coverage-check.schema.json",
+  "title": "Coverage check",
+  "description": "Front matter for coverage-check.md. The body lists options, evidence by label, and the uncertainty sentence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["investigation_id", "status"],
+  "properties": {
+    "investigation_id": { "type": "string", "minLength": 1 },
+    "status": {
+      "enum": ["passed", "flagged"]
+    },
+    "checked_at": { "type": "string", "format": "date" },
+    "note": { "type": "string" }
+  }
+}

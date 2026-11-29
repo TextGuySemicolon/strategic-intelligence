@@ -1,11 +1,11 @@
 # Manual web-chat adapter
 
-Use this when the strategist, evidence provider, or challenger is a person pasting into a web chat. Nothing is automated. The files in the investigation folder are still the record.
+Use this when the strategist, evidence provider, or challenger is a person pasting into a web chat. Nothing is automated. The files in the investigation folder are still the record. This adapter is optional. The method and the portability test do not require a web-chat product.
 
 ## Before you paste
 
 - Build the prompt from `core/prompts/` for the role you are filling.
-- Paste the verbatim question. Do not tidy the wording.
+- Paste the question from `question.md`. Do not tidy that stored wording. The recommendation may restate it faithfully.
 - Paste only the files that role is allowed to see. The evidence provider gets requests and allowed sources, not a draft recommendation.
 - Strip credentials, session ids, phone numbers, and email addresses before they leave your machine.
 - Do not paste authentication files, cookie dumps, or private records you have not redacted.

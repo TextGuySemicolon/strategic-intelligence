@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 title: Concurrency
 ---
 
@@ -59,3 +59,5 @@ If the orchestrator is stuck, the human approver may name a new orchestrator in 
 ## Public method repository
 
 Do not put live private investigations on branches of the public method repository. Run them in the private records repo. Public branches are for method, schema, eval, doc, and adapter changes, still one branch per change.
+
+A throwaway portability exercise lives in a temporary directory outside this repository. Do not create branches or commits on the public method repository for that exercise. `git init` in the temp directory is optional and must not be pushed here.

@@ -25,6 +25,7 @@ PREFIXES = (
     ("decision-record.", "decision-record.schema.json"),
     ("investigation-state.", "investigation-state.schema.json"),
     ("evidence-item", "evidence-item.schema.json"),
+    ("coverage-check.", "coverage-check.schema.json"),
     ("challenge.", "challenge.schema.json"),
     ("improvement-proposal.", "improvement-proposal.schema.json"),
 )

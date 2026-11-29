@@ -1,6 +1,6 @@
 # Codex CLI adapter
 
-A thin, credential-free runner for the strategist (or another role) when you want Codex CLI 0.172.0 signed in with a ChatGPT plan. The method does not require this adapter. See [VERSION.md](VERSION.md).
+A thin, credential-free runner for the strategist (or another role) when you want Codex CLI 0.172.0 signed in with a ChatGPT plan. The method does not require this adapter. The portability test does not require it. See [VERSION.md](VERSION.md).
 
 `run.sh` never reads or prints authentication files. Codex uses the login that already exists on the machine, outside this repository.
 

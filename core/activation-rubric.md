@@ -1,11 +1,11 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 title: Activation rubric
 ---
 
 # Activation rubric
 
-Classify the question before any strategist call. Record the tier and a one-line reason in `state.md`. The strategist may ask to move up a tier. Moving down from an explicit ask, or from full to routine, requires the human.
+Classify the question before any strategist call. Record the loop tier (`routine`, `light`, or `full`) and a one-line reason in `state.md`. The strategist may ask to move up a tier. Moving down from an explicit ask, or from full to routine, requires the human.
 
 Use the highest tier that matches.
 
@@ -42,6 +42,8 @@ Run the multi-round loop in `orchestration/PROTOCOL.md`, including a challenge p
 ## Explicit ask
 
 The human asked for a deliberation, a second look, or this method by name. Run at least light, even when the rest of the rubric says routine. If they asked for a full deliberation, or the full criteria match, run full.
+
+Store the loop you run in `activation` (`light` or `full`). Set `explicit_ask: true` on `state.md`. Do not use `activation: explicit_ask` on new records; that value remains valid for investigations opened under 0.1.0.
 
 ## Re-consult is not a new tier
 

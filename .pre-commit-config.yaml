@@ -26,6 +26,14 @@ repos:
         pass_filenames: false
         stages: [pre-commit, pre-push]
 
+      - id: validate-records
+        name: validate records-template and example records tree
+        entry: python3 scripts/validate_records.py records-template schemas/examples/records-tree
+        language: python
+        additional_dependencies: ["jsonschema==4.23.0", "PyYAML==6.0.2"]
+        pass_filenames: false
+        stages: [pre-commit, pre-push]
+
       - id: check-tree
         name: required files and skill front matter
         entry: python3 scripts/check_tree.py

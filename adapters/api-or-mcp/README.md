@@ -30,4 +30,4 @@ Each tool would validate JSON that matches the schemas in `schemas/` and write t
 
 Authentication would stay outside the repository. A server would read host credentials from the environment or a host secret store. It would not read `auth.json` out of the tree, and it would not write session ids into committed `state.md`.
 
-Until that server exists, use the files directly or one of the other adapters.
+Until that server exists, use the files directly or one of the other adapters. None of the adapters is required to run the method or the portability test.

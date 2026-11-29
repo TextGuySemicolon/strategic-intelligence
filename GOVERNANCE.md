@@ -43,7 +43,7 @@ If you are unsure, treat the change as material.
 - Major: a change that makes existing records or role contracts invalid. Before 1.0, incompatible method changes bump the minor version and are still material.
 - Rollback of the method is `git checkout vX.Y.Z` in the clone that runs investigations, and the same tag in any platform wrapper. Records keep the `method_version` they were written under. Do not rewrite old records to match a newer method.
 
-The first release is `0.1.0`. Tag `v0.1.0` after that version is on the default branch.
+The first release is `0.1.0`. Current method version is in `core/METHOD.md`. Tag `vX.Y.Z` on the default branch after that version is merged. Do not create the tag from a pull request.
 
 ## Recommended branch protection
 

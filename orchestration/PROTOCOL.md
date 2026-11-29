@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 title: Investigation protocol
 ---
 
@@ -13,7 +13,7 @@ The orchestrator moves files between roles. It does not rewrite their words.
 
 1. Take the human's question verbatim into `question.md`.
 2. Choose an investigation id: `YYYY-MM-DD-<slug>-<suffix>` (UTC date, hyphenated slug, four-character suffix). One folder. See [CONCURRENCY.md](CONCURRENCY.md).
-3. Classify activation with `core/activation-rubric.md`. Record the tier and the reason.
+3. Classify activation with `core/activation-rubric.md`. Record the loop tier (`routine`, `light`, or `full`) and the reason. If the human asked for a deliberation, also set `explicit_ask: true`.
 4. Write `state.md`. Assign roles. The approver assignment is `human approver`.
 5. If the tier is `routine`, stop. Optional one-line decision note. Set status to `closed` only after the human agrees with the note, or leave `parked` if they have not looked.
 
@@ -43,12 +43,12 @@ While `coverage` is `pending`, status cannot be `recommending`.
 
 1. Set status to `recommending`.
 2. Store `recommendation.md` exactly as the strategist wrote it.
-3. The verbatim question is the first content of that file.
+3. Restate the question faithfully as the first content of that file. The original wording stays in `question.md`.
 4. Relays that speak to the human quote or paste that file. Comments from the relay go in `relay-note.md`.
 
 ## 5. Challenge
 
-Full tier: a challenge pass is part of the loop. Light tier: the challenger may be skipped. If the challenger is skipped, write `challenges/000-skipped.md` with an empty `points` list and `note: skipped`.
+Full tier: a challenge pass is part of the loop. Light tier: the challenger may be skipped. If the challenger is skipped, write `challenges/000-skipped.md` with an empty `points` list and `note: skipped`. A portability or eval run that asks for a challenge file may use either a labelled challenge or that skipped file.
 
 1. Set status to `challenge`.
 2. The challenger sees the recommendation, the evidence, and the coverage check.
@@ -63,6 +63,7 @@ Full tier: a challenge pass is part of the loop. Light tier: the challenger may 
 3. Wait. Do not infer a decision from silence.
 4. When the human decides, format a decision record with `core/prompts/approver-record.md` using their words.
 5. Set status to `closed` for `decided` or `not_decided`. Set `parked` when they parked it.
+6. If a record is written before the human has decided, its status is `proposed`. Do not set `decided`. Do not convert the recommendation into a decision.
 
 ## 7. Blocked and parked
 

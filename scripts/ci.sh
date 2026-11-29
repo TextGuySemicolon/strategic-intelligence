@@ -10,8 +10,9 @@ cd "$ROOT"
 gitleaks detect --source . --redact --no-banner --exit-code 1
 python3 scripts/scan_sensitive.py
 python3 scripts/validate_examples.py
+python3 scripts/validate_records.py records-template schemas/examples/records-tree
 python3 scripts/check_tree.py
 bash -n adapters/codex-cli/run.sh
-python3 -m py_compile scripts/scan_sensitive.py scripts/validate_examples.py scripts/check_tree.py
+python3 -m py_compile scripts/scan_sensitive.py scripts/validate_examples.py scripts/validate_records.py scripts/check_tree.py
 
 echo "ci: ok"

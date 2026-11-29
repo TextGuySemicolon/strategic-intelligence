@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 title: Roles
 ---
 
@@ -9,7 +9,7 @@ Four slots. Assign fillers in the investigation's `state.md`. A name in an adapt
 
 ## Strategist
 
-- Receives `question.md` verbatim and does not rephrase the decision being asked.
+- Receives `question.md` verbatim and does not change the decision being asked. The recommendation restates that question faithfully.
 - Requests the evidence it needs. It does not pretend to have retrieved records it has not been given.
 - Controls the investigation: which questions to ask next, when to stop gathering, and what to recommend.
 - Owns the recommendation. Later relays paste `recommendation.md` unchanged.
@@ -44,3 +44,7 @@ Four slots. Assign fillers in the investigation's `state.md`. A name in an adapt
 ## Orchestrator
 
 The orchestrator is a bookkeeping duty, not a fifth decision role. It creates the folder, writes `state.md`, passes files to the role that is next, and does not alter another role's wording. Only the orchestrator edits `state.md`. The orchestrator may be the same agent as one of the roles, and still must not smuggle a recommendation into an evidence file.
+
+## Single-operator
+
+One agent may fill strategist, evidence provider, and challenger. Keep each role's output in its own file. Label transcript slices with the role. Do not grade evidence labels in the same pass that invents a recommendation: write the coverage check first. The approver remains a human.

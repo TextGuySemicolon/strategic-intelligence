@@ -6,30 +6,38 @@ Do not copy real investigations back into the public method repository. Do not p
 
 ## Pin the method
 
-Pin a git tag of the method so a later edit upstream does not change the rules under an open investigation.
+Pin a git tag of the method (`vMAJOR.MINOR.PATCH` matching `core/METHOD.md`) so a later edit upstream does not change the rules under an open investigation.
 
-Submodule:
+Use the **public HTTPS clone URL** of the method repository. Do not put a token, password, or other credential in the URL. Do not paste `git remote get-url` if that URL contains credentials.
+
+Submodule (after the maintainer has tagged the version you reviewed):
 
 ```bash
-git submodule add <clone-url-of-strategic-intelligence> vendor/strategic-intelligence
-git -C vendor/strategic-intelligence checkout v0.1.0
+git submodule add https://github.com/OWNER/strategic-intelligence.git vendor/strategic-intelligence
+git -C vendor/strategic-intelligence checkout v0.1.1
 ```
 
 Copy:
 
 ```bash
-git clone --branch v0.1.0 --depth 1 <clone-url-of-strategic-intelligence> vendor/strategic-intelligence
+git clone --branch v0.1.1 --depth 1 https://github.com/OWNER/strategic-intelligence.git vendor/strategic-intelligence
 ```
 
-Until a maintainer has pushed the tag `v0.1.0`, pin the commit you reviewed and write that commit id in your records `README`. Replace `<clone-url-of-strategic-intelligence>` with the real clone URL. Do not commit credentials inside the URL.
+Replace `OWNER` with the public GitHub owner of the method repository. Until a maintainer has tagged the version you reviewed, pin that commit id in this records `README` and check out the commit instead of the tag.
 
 Read `vendor/strategic-intelligence/core/METHOD.md` at that pin before each investigation. `method_version` on every record matches the pin.
+
+Validate this records tree from a checkout of the method:
+
+```bash
+python3 vendor/strategic-intelligence/scripts/validate_records.py .
+```
 
 ## Layout
 
 | Path | What goes here |
 | --- | --- |
-| `knowledge/` | Short redacted extracts and pointers to external systems. |
+| `knowledge/` | Short redacted extracts and pointers to external systems. For a greenfield investigation, put the allowed source here and declare it as the only source. |
 | `decisions/` | One folder per decision. Immutable decision file, amendments beside it. |
 | `strategies/` | Standing choices that routine decisions should fit. |
 | `investigations/` | One folder per investigation (`orchestration/LAYOUT.md`). |
@@ -46,7 +54,7 @@ The `.gitignore` in this directory ignores credentials, session ids, local state
 
 ## Concurrency
 
-Follow `orchestration/CONCURRENCY.md` in the pinned method: one investigation folder, one file per log entry, one git branch per agent run.
+Follow `orchestration/CONCURRENCY.md` in the pinned method: one investigation folder, one file per log entry, one git branch per agent run in this private repository. Do not open those branches on the public method repository.
 
 ## Routine merge
 

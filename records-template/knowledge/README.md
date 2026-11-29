@@ -4,6 +4,8 @@ Short, already redacted notes and pointers. A pointer names an external system i
 
 One file per note. Do not grow a single shared file.
 
+For a greenfield investigation, this directory is the usual place for the allowed source (a redacted notebook, a quote, a count). Point the evidence provider at those files only.
+
 ```markdown
 ---
 id: knowledge-example

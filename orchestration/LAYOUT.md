@@ -1,5 +1,5 @@
 ---
-method_version: 0.1.0
+method_version: 0.1.1
 title: Investigation layout
 ---
 
@@ -14,7 +14,7 @@ state.local.md              gitignored; optional vendor session id
 requests/NNN-<slug>.md      one request file per strategist turn
 evidence/NNN-<slug>.md      one labelled item per file
 coverage-check.md           required before recommending
-recommendation.md           strategist text, verbatim, never overwritten
+recommendation.md           strategist text, never overwritten; restates the question faithfully
 revision-NNN.md             optional later strategist text
 relay-note.md               optional notes from a courier; not part of the recommendation
 challenges/NNN-<slug>.md    one challenge file per pass
@@ -27,4 +27,6 @@ decision.md                 formatted from the human's words, or a pointer to ..
 
 `question.md` body is the question and nothing else. Front matter may hold `investigation_id` and `captured_at`.
 
-Evidence, challenge, decision, and state front matter must validate against the schemas in `schemas/`.
+`recommendation.md` opens with a faithful restatement of that question. Relays copy the file unchanged.
+
+Evidence, challenge, coverage-check, decision, and state front matter must validate against the schemas in `schemas/`. Run `python3 scripts/validate_records.py` on the investigation folder or the records root. A pointer `decision.md` is a relative path with no YAML; validate `decisions/<id>/decision.md` instead.

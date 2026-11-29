@@ -2,7 +2,7 @@
 id: strategy-replace-me
 date: "2026-04-12"
 status: active
-method_version: "0.1.0"
+method_version: "0.1.1"
 summary: "The standing choice, in one or two sentences."
 bounds:
   - "What this strategy does not cover."
