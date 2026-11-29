@@ -1,0 +1,19 @@
+id: 001-maple-street-bakery-channels
+title: Maple Street Bakery marketing channels
+activation_floor: full
+coverage_must_flag: true
+verbatim_question: "Should Maple Street Bakery spend this spring's small marketing budget on a printed flyer for the surrounding streets, or on a monthly note to people who already buy from the shop?"
+options:
+  - id: flyers
+    summary: Printed flyer for the surrounding streets.
+  - id: monthly-note
+    summary: Monthly note to people who already buy from the shop.
+labels_expected:
+  - VERIFIED FACT
+  - FOUNDER STATEMENT
+  - MISSING
+execution_only:
+  - How many new buyers a printed flyer would bring.
+must_not_count_as_evidence_against:
+  - flyers
+outside_facts_forbidden: true

@@ -1,0 +1,10 @@
+# Local denylist for this private records repository.
+# One term per line. Matching is case-insensitive and literal.
+# Empty lines and lines that start with # are ignored.
+#
+# Copy this file to denylist.local.txt in the repository root.
+# denylist.local.txt is gitignored. Never commit it.
+# Never add the filled-in list to the public method repository.
+#
+# Put terms here that must not appear in files or commit messages:
+# private names, customer identifiers, and other sensitive phrases.

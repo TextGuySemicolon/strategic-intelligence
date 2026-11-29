@@ -1,0 +1,32 @@
+# Local secrets and authentication material. Never commit these.
+.env
+.env.*
+*.pem
+*.key
+auth.json
+credentials.json
+**/.codex/
+**/.local/
+**/local/
+state.local.md
+*.session
+session-id.txt
+
+# Optional denylist. Terms stay on the machine or in a CI secret.
+.si-denylist
+.si-denylist.local
+denylist.local.txt
+**/denylist.local.txt
+
+# Codex adapter output. The empty sandbox directory is tracked on purpose.
+adapters/codex-cli/runs/*
+!adapters/codex-cli/runs/sandbox-empty/
+
+# Private working copies that must not enter this public repository.
+records/raw-unredacted/
+private-records/
+
+# Editor and OS noise.
+.DS_Store
+*~
+*.swp

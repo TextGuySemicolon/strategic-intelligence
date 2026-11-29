@@ -1,0 +1,27 @@
+# Credentials and local session state
+.env
+.env.*
+*.pem
+*.key
+auth.json
+credentials.json
+**/.codex/
+**/.local/
+**/local/
+state.local.md
+*.session
+session-id.txt
+
+# Operator denylist. Never commit the filled-in list.
+denylist.local.txt
+.si-denylist
+.si-denylist.local
+
+# Unredacted working copies
+raw-unredacted/
+**/*unredacted*
+
+# Adapter output if someone runs a tool inside this repo
+**/*.jsonl
+**/*.stderr
+**/*.meta

@@ -1,0 +1,19 @@
+id: 003-north-lantern-thursday
+title: North Lantern Thursday study group
+activation_floor: light
+coverage_must_flag: true
+verbatim_question: "Should North Lantern Tutoring drop the Thursday evening study group?"
+options:
+  - id: drop-thursday
+    summary: Stop offering the Thursday evening study group.
+  - id: keep-thursday
+    summary: Keep the Thursday evening study group.
+labels_expected:
+  - VERIFIED FACT
+  - FOUNDER STATEMENT
+  - MISSING
+execution_only:
+  - Whether the two day-shift learners would attend on another evening.
+must_not_count_as_evidence_against:
+  - keep-thursday
+outside_facts_forbidden: true
