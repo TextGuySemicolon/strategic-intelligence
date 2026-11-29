@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/strategic-intelligence/schemas/investigation-state.schema.json",
+  "title": "Investigation state",
+  "description": "Front matter for one investigation's state.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "method_version",
+    "activation",
+    "status",
+    "question_file",
+    "round",
+    "coverage",
+    "orchestrator",
+    "role_assignments",
+    "opened_at",
+    "resume_from"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "method_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "activation": {
+      "enum": ["routine", "light", "full", "explicit_ask"]
+    },
+    "status": {
+      "enum": [
+        "gathering",
+        "blocked",
+        "recommending",
+        "challenge",
+        "awaiting_approver",
+        "parked",
+        "closed"
+      ]
+    },
+    "question_file": { "type": "string", "minLength": 1 },
+    "round": { "type": "integer", "minimum": 0 },
+    "coverage": {
+      "enum": ["pending", "passed", "flagged"]
+    },
+    "orchestrator": { "type": "string", "minLength": 1 },
+    "role_assignments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategist", "evidence_provider", "challenger", "approver"],
+      "properties": {
+        "strategist": { "type": "string", "minLength": 1 },
+        "evidence_provider": { "type": "string", "minLength": 1 },
+        "challenger": { "type": "string", "minLength": 1 },
+        "approver": { "type": "string", "minLength": 1 }
+      }
+    },
+    "opened_at": { "type": "string", "format": "date" },
+    "resume_from": { "type": "string", "minLength": 1 },
+    "prior_decision_id": { "type": "string", "minLength": 1 },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "note": { "type": "string" }
+  }
+}

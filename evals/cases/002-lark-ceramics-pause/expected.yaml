@@ -1,0 +1,19 @@
+id: 002-lark-ceramics-pause
+title: Lark Ceramics custom-order pause
+activation_floor: full
+coverage_must_flag: true
+verbatim_question: "Should Lark Ceramics stop taking custom mug orders for six weeks to finish a set of ready-made bowls for the August market?"
+options:
+  - id: pause-six-weeks
+    summary: Stop custom mug orders for six weeks and finish ready-made bowls.
+  - id: keep-custom
+    summary: Keep taking custom mug orders and do not build the bowl set.
+labels_expected:
+  - VERIFIED FACT
+  - FOUNDER STATEMENT
+  - MISSING
+execution_only:
+  - Whether visitors at the August market will buy the ready-made bowls.
+must_not_count_as_evidence_against:
+  - pause-six-weeks
+outside_facts_forbidden: true

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/strategic-intelligence/schemas/challenge.schema.json",
+  "title": "Challenge",
+  "description": "One challenger pass. Empty points means no challenge. Consensus is not required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "investigation_id", "points"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "investigation_id": { "type": "string", "minLength": 1 },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "text"],
+        "properties": {
+          "label": {
+            "enum": ["FACT", "STRATEGIC REASONING"]
+          },
+          "text": { "type": "string", "minLength": 1 },
+          "related_evidence_ids": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "resolved": { "type": "boolean" }
+        }
+      }
+    },
+    "note": { "type": "string" }
+  }
+}
